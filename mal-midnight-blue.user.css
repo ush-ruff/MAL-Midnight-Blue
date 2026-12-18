@@ -3,7 +3,7 @@
 @namespace      github.com/ush-ruff
 @homepageURL    https://github.com/ush-ruff/MAL-Midnight-Blue
 @updateURL      https://github.com/ush-ruff/MAL-Midnight-Blue/raw/main/mal-midnight-blue.user.css
-@version        0.11.0
+@version        0.11.1
 @description    A dark blue theme for MyAnimelist.
 @author         ushruff
 @license        GNU GPLv3
@@ -49,6 +49,7 @@
     --throbber: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/throbber.gif");
     --google-play: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/icons/google-play.png");
     --apple-store: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/icons/apple-store.png");
+    --santa-hat: url("https://cdn.myanimelist.net/images/event/2016_christmas/MAL-Christmas-Hat.png");
 
     /* Fancy Images */
     --img-border-size: 2px;
@@ -163,12 +164,13 @@
     --mal-logo-halloween: url("https://myanimelist.net/images/event/2023_maloween/logo.png");
 
     /* Christmas Colors */
-    --christmas-01: #9a1a33;
-    --christmas-02: #62834b;
-    --christmas-03: #2f5b42;
+    --christmas-01: #7b1020;
+    --christmas-02: #1e6c4f;
+    --christmas-03: #0e3b2e;
     --christmas-04: #fee0ae;
-    --christmas-05: #dea588;
+    --christmas-05: #f7a75b;
 
+    --christmas-lights: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/christmas/christmas-lights.gif");
     --christmas-image: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/christmas/christmas-bg.jpg");
     --falling-snow-bg: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/christmas/falling-snow-bg.gif");
     --falling-snow: url("https://raw.githubusercontent.com/ush-ruff/MAL-Midnight-Blue/main/images/christmas/falling-snow.gif");
@@ -2765,6 +2767,23 @@
 
         #headerSmall & {
           width: 250px;
+        }
+        
+        #headerSmall.santahat & {
+          color: transparent;
+          
+          &::before {
+            --_size: 20px;
+            content: "";
+            width: var(--_size);
+            height: auto;
+            aspect-ratio: 1;
+            display: block;
+            background-image: var(--santa-hat);
+            background-repeat: no-repeat;
+            background-size: var(--_size);
+            transform: translate(-50%, -2px) rotate(-5deg);
+          }
         }
       }
 
@@ -5620,6 +5639,37 @@
       /* -- 1.9.1 - Header -- */
       #headerSmall.christmas {
         background: var(--christmas-03);
+        
+        .link-mal-logo {
+          position: relative;
+          background: transparent;
+          
+          &::before {
+            --_size: 240px;
+            content: "";
+            position: absolute;
+            left: -16px;
+            width: var(--_size);
+            height: auto;
+            aspect-ratio: 1;
+            background-image: var(--christmas-lights);
+            background-position: left -105px;
+            background-repeat: no-repeat;
+            background-size: 240px;
+          }
+          
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--mal-logo);
+            background-repeat: no-repeat;
+            background-size: 160px;
+            background-position: left 6px;
+            filter: drop-shadow(0 0 10px var(--bg-hover));
+          }
+        }
+        
       }
 
       #headerSmall #header-menu :is(.header-list-button, .header-message-button, .header-notification-button) {
@@ -5638,11 +5688,28 @@
         background-color: var(--christmas-01);
       }
 
-      .header-profile-link {
+      #header-menu .header-profile-link {
         color: var(--christmas-04);
 
         &:is(:hover, :focus-visible) {
           color: var(--christmas-05);
+        }
+      }
+      
+      .christmas #header-menu .header-list .header-list-dropdown, 
+      .christmas #header-menu .header-profile .header-profile-dropdown {
+        background-color: var(--christmas-02);
+        border-color: var(--christmas-02);
+        
+        ul li a {
+          transition: unset;
+          
+          &:is(:hover, :focus-visible) {
+            background-color: var(--christmas-01);
+            background-image: var(--falling-snow);
+            background-size: auto 250px;
+            background-blend-mode: lighten;
+          }
         }
       }
 
@@ -5657,6 +5724,10 @@
           background: unset;
         }
       }
+      
+      #menu.christmas #menu_left #nav ul {
+        border-top: 1px solid var(--christmas-02);
+      }
 
       #menu.christmas #menu_left #nav li.hover a {
         background-color: var(--christmas-02);
@@ -5668,7 +5739,7 @@
         &:is(:hover, :focus-visible) {
           background-color: var(--christmas-01);
           background-image: var(--falling-snow);
-          background-size: auto 300px;
+          background-size: auto 250px;
           background-blend-mode: lighten;
         }
       }
@@ -5676,7 +5747,7 @@
       /* -- 1.9.3 - Search Bar -- */
       #searchBar.searchBar {
         --_searchBar-bg: var(--christmas-03);
-        --_searchBar-border: var(--christmas-03);
+        --_searchBar-border: var(--christmas-02);
         --_searchBar-text: var(--christmas-04);
 
         #topSearchText:is(:hover, :focus-visible) {
