@@ -3,7 +3,7 @@
 @namespace      github.com/ush-ruff
 @homepageURL    https://github.com/ush-ruff/MAL-Midnight-Blue
 @updateURL      https://github.com/ush-ruff/MAL-Midnight-Blue/raw/main/mal-midnight-blue.user.css
-@version        0.11.1
+@version        0.11.2
 @description    A dark blue theme for MyAnimelist.
 @author         ushruff
 @license        GNU GPLv3
@@ -386,7 +386,7 @@
   }
 
   html, .dark-mode {
-    body:not([class*="ownlist "], .flipOrange) {
+    body:not([class*="ownlist "], .flipOrange, :has(> .wu-hero)) {
       display: flex;
       flex-direction: column;
       font-family: var(--ff-main);
